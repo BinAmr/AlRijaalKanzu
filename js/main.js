@@ -65,7 +65,8 @@ function buildChrome() {
         <li><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram @al_rijaal_kanzu</a></li>
         <li>Dar es Salaam, Tanzania</li></ul></div>
     </div>
-    <div class="copy"><span>© ${new Date().getFullYear()} Al Rijaal Kanzu</span><span data-en="We dress men and women for success.">Tunawavalisha wanaume na wanawake kwa mafanikio.</span></div>
+    <div class="copy"><span>© ${new Date().getFullYear()} Al Rijaal Kanzu</span><span class="copy-right"><span data-en="We dress men and women for success.">Tunawavalisha wanaume na wanawake kwa mafanikio.</span>
+      <a class="credit" href="https://wa.me/254791709959?text=${encodeURIComponent('Hi Suheil, nimeona website ya Al Rijaal Kanzu. Nataka website pia.')}" target="_blank" rel="noopener" data-en="Website made by <b>Suheil</b>">Website imetengenezwa na <b>Suheil</b></a></span></div>
   </div>`;
   document.body.append(footer);
 
