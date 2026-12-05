@@ -42,8 +42,17 @@ function buildChrome() {
       <button class="burger" aria-label="Menu"><span></span></button>
     </div>
   </div></nav>
-  <div class="mobile-menu">${links.map(([h, , sw, en]) => `<a href="${h}" data-en="${en}">${sw}</a>`).join('')}
-    <a href="${hello}" target="_blank" rel="noopener" class="btn btn-wa" style="font-family:var(--body);font-size:1rem">${ICONS.wa}<span data-en="Order on WhatsApp">Agiza WhatsApp</span></a></div>`;
+  <div class="menu-overlay"></div>
+  <aside class="mobile-menu" aria-label="Menu">
+    <ul class="mm-links">${links.map(([h, k, sw, en], i) => `<li><a href="${h}" class="${k === page ? 'active' : ''}"><span class="mm-num">0${i + 1}</span><span class="mm-label" data-en="${en}">${sw}</span><svg class="mm-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></li>`).join('')}</ul>
+    <a href="${hello}" target="_blank" rel="noopener" class="btn mm-cta">${ICONS.wa}<span data-en="Order on WhatsApp">Agiza WhatsApp</span></a>
+    <ul class="mm-info">
+      <li><a href="tel:+255672358890">${ICONS.phone}<span>+255 672 358 890</span></a></li>
+      <li>${ICONS.pin}<span>Dar es Salaam, Tanzania</span></li>
+      <li>${ICONS.truck}<span data-en="Delivery across Tanzania and Kenya">Tunatuma Tanzania nzima na Kenya</span></li>
+    </ul>
+    <p class="mm-tag" data-en="We dress men and women for success">Tunawavalisha wanaume na wanawake kwa mafanikio</p>
+  </aside>`;
   document.body.prepend(header);
 
   const footer = document.createElement('footer');
@@ -218,14 +227,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 30);
   onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
-  document.querySelector('.burger').onclick = () => {
-    document.body.classList.toggle('menu-open');
-    document.querySelector('.mobile-menu').classList.toggle('open');
+  const menu = document.querySelector('.mobile-menu');
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open);
+    menu.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
   };
-  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => {
-    document.body.classList.remove('menu-open');
-    document.querySelector('.mobile-menu').classList.remove('open');
-  }));
+  document.querySelector('.burger').onclick = () => setMenu(!menu.classList.contains('open'));
+  document.querySelector('.menu-overlay').onclick = () => setMenu(false);
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => applyLang(b.dataset.lang));
   document.addEventListener('langchange', () => { renderFeatured(); renderCatalogue(); if (current && document.getElementById('modal')?.classList.contains('open')) openModal(current.id); });
